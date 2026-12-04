@@ -63,7 +63,27 @@ public class MsgTree {
 
     }
 
-    public static void decod(MsgTree codes, String msg) {
+    public static void decode(MsgTree codes, String msg) {
+
+        StringBuilder result = new StringBuilder();
+        MsgTree current = codes;
+
+        for(int i = 0; i < msg.length(); i++){
+
+            if(msg.charAt(i) == '0') {
+                current = current.left;
+            } else {
+                current = current.right;
+            }
+
+            if(current.left == null && current.right == null){
+                result.append(current.payloadChar);
+                current = codes;
+            }
+
+        }
+
+        System.out.print(result);
 
     }
 

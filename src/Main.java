@@ -46,6 +46,10 @@ public static void main(String[] args) {
     System.out.println("-----------------------");
     MsgTree.printCodes(root, "");
 
+    System.out.println();
+    System.out.println("Message: ");
+    root.decode(root, message);
+
     //                       i
     //For Debugging purposes V
     //System.out.println(treeString.length());
